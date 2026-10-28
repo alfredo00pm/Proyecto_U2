@@ -3,190 +3,402 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recomendaciones de Música - Avance 1</title>
+  <title>Recomendaciones de Música - Catálogo</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
+  <!-- parte de arriba con el fondo naranja y menu -->
+  <header class="encabezado">
+    <div class="contenedor nav-barra">
+      <div class="logo">
+        <span class="logo-titulo">RITMO</span>
+        <span class="logo-sub">Catálogo de canciones y álbumes recomendados</span>
+      </div>
 
-  <!-- parte de arriba con el fondo naranja -->
-  <header class="inicio">
-    <h1>Mi Página de Recomendación Musical</h1>
-    <p>Catálogo visual de canciones y álbumes recomendados (Avance de estructura HTML y CSS).</p>
+      <nav class="menu">
+        <ul>
+          <li><a href="#top">Inicio</a></li>
+          <li><a href="#canciones">Canciones</a></li>
+          <li><a href="#albumes">Álbumes</a></li>
+          <li><a href="#criterios">Categorías</a></li>
+          <li><a href="#recomendar">Recomendar</a></li>
+          <li><a href="#accesibilidad">Modo Luz</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- bienvenida principal -->
+    <div class="contenedor inicio">
+      <p class="etiqueta-arriba">Recomendación destacada</p>
+      <h1>Mi Página de Recomendación Musical</h1>
+      <p class="descripcion-inicio">
+        Exploramos canciones y álbumes de distintos géneros con su ficha técnica, mensaje del artista y fragmentos de letra.
+      </p>
+
+      <div class="botones-inicio">
+        <a href="cancion-houdini.html" class="btn-primario">Ver canción destacada</a>
+        <a href="#recomendar" class="btn-borde">Recomendar una canción</a>
+      </div>
+
+      <ul class="lista-generos">
+        <li><strong>Secciones:</strong></li>
+        <li><a href="#seleccion-1">Selección 1</a></li>
+        <li><a href="#seleccion-2">Selección 2</a></li>
+        <li><a href="#seleccion-3">Selección 3</a></li>
+        <li><a href="#albumes">Álbum Destacado</a></li>
+      </ul>
+    </div>
   </header>
-
-
 
 
   <!-- aqui empieza lo gris oscuro cuando haces scroll -->
   <main class="contenido-gris">
 
-    <h2>Canciones Recomendadas</h2>
-
-
-    <!-- primer div de 3 canciones (estas ya tienen info) -->
-    <div class="grupo-canciones">
-      <h3>Selección 1</h3>
-
-      <div class="fila-canciones">
-
-        <!-- cancion 1 -->
-        <div class="cancion-card">
-          <!-- aqui va imagen, titulo, album, duracion y artista -->
-          <img src="img/houdini.jpg" alt="Portada Canción 1">
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> Houdini (Extended)</p>
-              <p><strong>Álbum:</strong> Radical Optimism</p>
-              <p><strong>Duración:</strong> 5:53</p>
-              <p><strong>Artista:</strong> Dua Lipa</p>
-            </div>
-            <a href="cancion-houdini.html" class="btn-ver-mas">Ver más</a>
-          </div>
-        </div>
-
-
-        <!-- cancion 2 -->
-        <div class="cancion-card">
-          <img src="img/oblivion.jpg" alt="Portada Canción 2">
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> Oblivion</p>
-              <p><strong>Álbum:</strong> Visions</p>
-              <p><strong>Duración:</strong> 4:11</p>
-              <p><strong>Artista:</strong> Grimes</p>
-            </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
-          </div>
-        </div>
-
-
-
-        <!-- cancion 3 -->
-        <div class="cancion-card">
-          <img src="img/innerbloom.jpg" alt="Portada Canción 3">
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> Innerbloom</p>
-              <p><strong>Álbum:</strong> Bloom</p>
-              <p><strong>Duración:</strong> 9:38</p>
-              <p><strong>Artista:</strong> RÜFÜS DU SOL</p>
-            </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
-          </div>
-        </div>
-
+    <section id="canciones" class="seccion">
+      <div class="titulo-seccion">
+        <h2>Canciones Recomendadas</h2>
+        <a href="#recomendar" class="link-simple">¿Falta alguna? Recomiéndala →</a>
       </div>
-    </div>
 
+      <!-- primer div de 3 canciones -->
+      <div id="seleccion-1" class="grupo-canciones">
+        <h3>Selección 1</h3>
 
+        <div class="fila-canciones">
 
-
-    <!-- segundo div de 3 canciones, todavia me falta meter las demas imagenes -->
-    <div class="grupo-canciones">
-      <h3>Selección 2</h3>
-      <div class="fila-canciones">
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <!-- cambiar esto despues por la info real -->
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 1: Houdini -->
+          <div class="cancion-card">
+            <img src="img/houdini.jpg" alt="Portada Houdini - Dua Lipa">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Houdini (Extended)</p>
+                <p><strong>Álbum:</strong> Radical Optimism</p>
+                <p><strong>Duración:</strong> 5:53</p>
+                <p><strong>Artista:</strong> Dua Lipa</p>
+              </div>
+              <a href="cancion-houdini.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 2: Oblivion -->
+          <div class="cancion-card">
+            <img src="img/oblivion.jpg" alt="Portada Oblivion - Grimes">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Oblivion</p>
+                <p><strong>Álbum:</strong> Visions</p>
+                <p><strong>Duración:</strong> 4:11</p>
+                <p><strong>Artista:</strong> Grimes</p>
+              </div>
+              <a href="cancion-oblivion.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 3: Innerbloom -->
+          <div class="cancion-card">
+            <img src="img/innerbloom.jpg" alt="Portada Innerbloom - RÜFÜS DU SOL">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Innerbloom</p>
+                <p><strong>Álbum:</strong> Bloom</p>
+                <p><strong>Duración:</strong> 9:38</p>
+                <p><strong>Artista:</strong> RÜFÜS DU SOL</p>
+              </div>
+              <a href="cancion-innerbloom.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
+        </div>
       </div>
-    </div>
 
 
+      <!-- segundo div de 3 canciones -->
+      <div id="seleccion-2" class="grupo-canciones">
+        <h3>Selección 2</h3>
 
-    <!-- tercer div de las otras 3 canciones -->
-    <div class="grupo-canciones">
-      <h3>Selección 3</h3>
+        <div class="fila-canciones">
 
-      <div class="fila-canciones">
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 4: CAN'T SAY -->
+          <div class="cancion-card">
+            <img src="img/cant-say.jpg" alt="Portada CAN'T SAY - Travis Scott">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> CAN'T SAY</p>
+                <p><strong>Álbum:</strong> ASTROWORLD</p>
+                <p><strong>Duración:</strong> 3:18</p>
+                <p><strong>Artista:</strong> Travis Scott</p>
+              </div>
+              <a href="cancion-cant-say.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 5: Tiramisu -->
+          <div class="cancion-card">
+            <img src="img/tiramisu.jpg" alt="Portada Tiramisu - Don Toliver">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Tiramisu</p>
+                <p><strong>Álbum:</strong> OCTANE</p>
+                <p><strong>Duración:</strong> 2:18</p>
+                <p><strong>Artista:</strong> Don Toliver</p>
+              </div>
+              <a href="cancion-tiramisu.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
-
-
-        <div class="cancion-card">
-          <div class="img-placeholder">[Imagen]</div>
-          <div class="info-cancion">
-            <div class="datos">
-              <p><strong>Título:</strong> [Título]</p>
-              <p><strong>Álbum:</strong> [Álbum]</p>
-              <p><strong>Duración:</strong> [0:00]</p>
-              <p><strong>Artista:</strong> [Artista]</p>
+          <!-- cancion 6: CHIHIRO -->
+          <div class="cancion-card">
+            <img src="img/chihiro.jpg" alt="Portada CHIHIRO - Billie Eilish">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> CHIHIRO</p>
+                <p><strong>Álbum:</strong> HIT ME HARD AND SOFT</p>
+                <p><strong>Duración:</strong> 5:03</p>
+                <p><strong>Artista:</strong> Billie Eilish</p>
+              </div>
+              <a href="cancion-chihiro.html" class="btn-ver-mas">Ver más</a>
             </div>
-            <a href="#" class="btn-ver-mas">Ver más</a>
           </div>
-        </div>
 
+        </div>
       </div>
-    </div>
+
+
+      <!-- tercer div de 3 canciones -->
+      <div id="seleccion-3" class="grupo-canciones">
+        <h3>Selección 3</h3>
+
+        <div class="fila-canciones">
+
+          <!-- cancion 7: Bad Dream -->
+          <div class="cancion-card">
+            <img src="img/bad-dream.jpg" alt="Portada Bad Dream - Cannons">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Bad Dream</p>
+                <p><strong>Álbum:</strong> Fever Dream</p>
+                <p><strong>Duración:</strong> 3:22</p>
+                <p><strong>Artista:</strong> Cannons</p>
+              </div>
+              <a href="cancion-bad-dream.html" class="btn-ver-mas">Ver más</a>
+            </div>
+          </div>
+
+          <!-- cancion 8: Be the One -->
+          <div class="cancion-card">
+            <img src="img/be-the-one.jpg" alt="Portada Be the One - Dua Lipa">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Be the One</p>
+                <p><strong>Álbum:</strong> Dua Lipa (Deluxe)</p>
+                <p><strong>Duración:</strong> 3:22</p>
+                <p><strong>Artista:</strong> Dua Lipa</p>
+              </div>
+              <a href="cancion-be-the-one.html" class="btn-ver-mas">Ver más</a>
+            </div>
+          </div>
+
+          <!-- cancion 9: COLMILLO -->
+          <div class="cancion-card">
+            <img src="img/colmillo.jpg" alt="Portada COLMILLO - Tainy">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> COLMILLO</p>
+                <p><strong>Álbum:</strong> DATA</p>
+                <p><strong>Duración:</strong> 4:25</p>
+                <p><strong>Artista:</strong> Tainy, J Balvin &amp; Young Miko</p>
+              </div>
+              <a href="cancion-colmillo.html" class="btn-ver-mas">Ver más</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- seccion de album destacado (conecta con cancion-send-my-love.html) -->
+    <section id="albumes" class="seccion">
+      <div class="titulo-seccion">
+        <h2>Álbum y Tema Especial</h2>
+      </div>
+
+      <div class="grupo-canciones">
+        <h3>Selección Especial: Álbum 25</h3>
+        <div class="fila-canciones">
+          <div class="cancion-card album-card">
+            <img src="img/send-my-love.jpg" alt="Portada 25 - Send My Love - Adele">
+            <div class="info-cancion">
+              <div class="datos">
+                <p><strong>Título:</strong> Send My Love (To Your New Lover)</p>
+                <p><strong>Álbum:</strong> 25 (2015)</p>
+                <p><strong>Duración:</strong> 3:43</p>
+                <p><strong>Artista:</strong> Adele</p>
+              </div>
+              <a href="cancion-send-my-love.html" class="btn-ver-mas">Ver ficha</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- seccion de categorias (guiada por la estructura de ejemplo) -->
+    <section id="criterios" class="seccion">
+      <div class="titulo-seccion">
+        <h2>Cómo clasificamos nuestras recomendaciones</h2>
+      </div>
+
+      <div class="caja-criterios">
+        <div class="criterio-item">
+          <span class="etiqueta etq-favorita">Favorita del mes</span>
+          <p>Canciones que destacan por su producción, ritmo o concepto dentro de su álbum.</p>
+        </div>
+
+        <div class="criterio-item">
+          <span class="etiqueta etq-comunidad">De la comunidad</span>
+          <p>Recomendaciones enviadas por visitantes a través de nuestro formulario.</p>
+        </div>
+
+        <div class="criterio-item">
+          <span class="etiqueta etq-descubrimiento">Ficha completa</span>
+          <p>Cada tarjeta incluye su propia página con historia de la canción y fragmento de letra.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- seccion del formulario (solo HTML y CSS) -->
+    <section id="recomendar" class="seccion">
+      <div class="contenedor-formulario">
+        <h2>¿Tienes una canción para recomendarnos?</h2>
+        <p class="desc-formulario">
+          Llena este formulario para sugerir una canción o álbum y que aparezca en el catálogo.
+        </p>
+
+        <form action="#" method="post" class="formulario-musica">
+
+          <div class="fila-inputs">
+            <div class="campo">
+              <label for="nombre">Tu nombre o apodo:</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Alex" required>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Tu correo electrónico:</label>
+              <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+          </div>
+
+          <div class="fila-inputs">
+            <div class="campo">
+              <label for="cancion">Nombre de la canción:</label>
+              <input type="text" id="cancion" name="cancion" placeholder="Ej. Instant Crush" required>
+            </div>
+
+            <div class="campo">
+              <label for="artista">Artista o banda:</label>
+              <input type="text" id="artista" name="artista" placeholder="Ej. Daft Punk" required>
+            </div>
+          </div>
+
+          <div class="fila-inputs">
+            <div class="campo">
+              <label for="album">Álbum (opcional):</label>
+              <input type="text" id="album" name="album" placeholder="Ej. Random Access Memories">
+            </div>
+
+            <div class="campo">
+              <label for="genero">Género musical:</label>
+              <select id="genero" name="genero" required>
+                <option value="">-- Selecciona un género --</option>
+                <option value="pop">Pop / Synth-Pop</option>
+                <option value="electronica">Electrónica / House</option>
+                <option value="indie">Indie / Alternativo</option>
+                <option value="trap">Trap / Hip-Hop</option>
+                <option value="urbano">Reggaetón / Urbano</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>¿Cómo conociste esta canción?</label>
+            <div class="opciones-radio">
+              <label><input type="radio" name="origen" value="playlist" checked> En una playlist</label>
+              <label><input type="radio" name="origen" value="redes"> Redes sociales</label>
+              <label><input type="radio" name="origen" value="amigo"> Me la recomendaron</label>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="motivo">¿Por qué la recomiendas?</label>
+            <textarea id="motivo" name="motivo" rows="4" placeholder="Cuéntanos qué es lo que más te gusta de esta canción..." required></textarea>
+          </div>
+
+          <div class="campo-check">
+            <label>
+              <input type="checkbox" name="publicar" checked>
+              Acepto que mi nombre aparezca junto a la recomendación en la página.
+            </label>
+          </div>
+
+          <div class="botones-form">
+            <button type="submit" class="btn-enviar">Enviar recomendación</button>
+            <button type="reset" class="btn-limpiar">Limpiar datos</button>
+          </div>
+
+        </form>
+      </div>
+    </section>
 
   </main>
 
+
+  <!-- boton de modo claro / oscuro igual que en las paginas de detalle -->
+  <div id="accesibilidad" class="footer-accesibilidad">
+    <p>Accesibilidad Visual • Cambia entre Modo Oscuro y Modo Claro</p>
+    <input type="checkbox" id="modo-luz" class="theme-checkbox" aria-label="Cambiar modo de luz">
+    <label for="modo-luz" class="theme-toggle-btn">
+      <span class="texto-cuando-oscuro">☀️ Activar Modo Claro (Luz)</span>
+      <span class="texto-cuando-claro">🌙 Volver a Modo Oscuro</span>
+    </label>
+  </div>
+
+
+  <!-- pie de pagina (footer) -->
+  <footer id="contacto" class="pie-pagina">
+    <div class="contenedor footer-columnas">
+
+      <div class="footer-col">
+        <h3>RITMO</h3>
+        <p>Proyecto escolar de página web de recomendaciones musicales hecha únicamente con HTML y CSS.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explora</h3>
+        <ul>
+          <li><a href="#top">Inicio</a></li>
+          <li><a href="#canciones">Canciones</a></li>
+          <li><a href="#albumes">Álbumes</a></li>
+          <li><a href="#recomendar">Formulario</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <p>contacto@ritmo-musica.com</p>
+        <p class="texto-chico">Correo de ejemplo para la materia de páginas web.</p>
+      </div>
+
+    </div>
+
+    <div class="contenedor footer-abajo">
+      <p>© 2026 RITMO · Proyecto universitario de demostración.</p>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
 </body>
 </html>
-

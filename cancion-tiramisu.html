@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiramisu - Don Toliver | SoundWave Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- [EDITAR TEMA DE COLOR] -->
+<body class="pagina-detalle tema-tiramisu">
+
+  <header class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <span>← VOLVER AL CATÁLOGO</span>
+      <span class="badge-static">Ficha Artística</span>
+    </a>
+    <nav>
+      <ul class="navbar-links">
+        <li><a href="index.html#canciones">Canciones</a></li>
+        <li><a href="index.html#albumes">Álbumes</a></li>
+        <li><a href="index.html#recomendar">Recomendar</a></li>
+        <li><a href="#accesibilidad">Modo Luz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="detalle-main-wrapper">
+    <section class="detalle-split-50-50">
+
+      <!-- MITAD IZQUIERDA (50%): IMAGEN + 10% DIFUMINADO + LOGO PNG Y ARTISTA CENTRADO ABAJO -->
+      <div class="detalle-mitad-imagen">
+        <!-- [EDITAR IMAGEN DE LA CANCIÓN / ÁLBUM] -->
+        <img src="img/tiramisu.jpg" alt="Portada de Tiramisu - Don Toliver" class="imagen-principal-detalle">
+        <div class="detalle-difuminado-10" aria-hidden="true"></div>
+        <div class="detalle-artista-inferior">
+          <!-- [EDITAR LOGO PNG DEL ARTISTA] -->
+          <img src="donlogo.png" alt="Logo PNG de Don Toliver" class="artista-logo-png">
+          <!-- [EDITAR NOMBRE DEL ARTISTA CENTRADO] -->
+          <span class="nombre-artista-centrado">Don Toliver</span>
+        </div>
+      </div>
+
+      <!-- MITAD DERECHA (50%): INFORMACIÓN, MENSAJE DEL ARTISTA Y LETRA -->
+      <div class="detalle-mitad-info">
+        <div>
+          <div class="detalle-ficha-tecnica">
+            <!-- [EDITAR DURACIÓN, AÑO Y GÉNERO] -->
+            <span class="ficha-pill acento">Duración: 2:18</span>
+            <span class="ficha-pill">Año: 2025 / 2026</span>
+            <span class="ficha-pill">Género: R&amp;B Contemporáneo / Melodic Trap</span>
+          </div>
+
+          <!-- [EDITAR TÍTULO DE LA CANCIÓN] -->
+          <h1>Tiramisu</h1>
+          <!-- [EDITAR NOMBRE DEL ÁLBUM] -->
+          <p class="detalle-subtitulo-album">Álbum: OCTANE • Artista: Don Toliver</p>
+
+          <!-- [EDITAR LO QUE QUIERE COMUNICAR EL ARTISTA] -->
+          <div class="bloque-mensaje-artista">
+            <h2>Lo que quiere comunicar el artista</h2>
+            <p>
+              Adelanto principal de su proyecto <em>OCTANE</em>, <strong>Tiramisu</strong> combina sintetizadores futuristas y bajos profundos para transmitir una atmósfera de complicidad nocturna, lealtad y magnetismo romántico sin mirar el reloj.
+            </p>
+          </div>
+        </div>
+
+        <!-- [EDITAR LETRA DE LA CANCIÓN] -->
+        <div class="bloque-letra-cancion">
+          <h2>Fragmento de la Letra</h2>
+          <p class="letra-versos">"Yeah, call me when you need it late at night, you know I'm slidin'
+I heard you been dreamin' 'bout me lately, girl, I'm ridin'
+Tell me that you think about me 'cause you're on my mind, babe
+You ain't gotta check your watch, you know I'm on that time, bae"</p>
+        </div>
+
+        <div class="detalle-acciones">
+          <a href="cancion-cant-say.html" class="btn-ver-mas">← Anterior</a>
+          <a href="index.html#canciones" class="btn-ver-mas">Inicio</a>
+          <a href="cancion-chihiro.html" class="btn-ver-mas">Siguiente: CHIHIRO →</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer id="accesibilidad" class="footer-accesibilidad">
+    <p>Accesibilidad Visual • Cambia entre Modo Oscuro y Modo Claro</p>
+    <input type="checkbox" id="modo-luz-toggle" class="theme-checkbox" aria-label="Cambiar modo de luz">
+    <label for="modo-luz-toggle" class="theme-toggle-btn">
+      <span class="texto-cuando-oscuro">☀️ Activar Modo Claro (Luz)</span>
+      <span class="texto-cuando-claro">🌙 Volver a Modo Oscuro</span>
+    </label>
+  </footer>
+
+</body>
+</html>

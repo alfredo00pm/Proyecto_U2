@@ -1,4 +1,4 @@
-/* estilos para el primer avance de la pagina de musica */
+/* estilos para la pagina de musica y las paginas de cada cancion (solo HTML y CSS) */
 
 * {
   box-sizing: border-box;
@@ -6,50 +6,170 @@
   padding: 0;
 }
 
-
 body {
   font-family: Arial, Helvetica, sans-serif;
   color: #ffffff;
   /* empieza en naranja arriba y cuando bajas se hace gris oscuro */
-  background: linear-gradient(180deg, #ff6b1a 0%, #2b2d33 420px, #1e2024 100%);
+  background: linear-gradient(180deg, #ff6b1a 0%, #2b2d33 480px, #1e2024 100%);
   min-height: 100vh;
 }
 
-
-
-/* cambia los colores cuando le pican al boton de modo claro */
-body:has(#modo-luz:checked) {
-  color: #111111;
-  background: linear-gradient(180deg, #ff9e5e 0%, #d8dce3 420px, #cfd4dc 100%);
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 
-/* parte del titulo del inicio */
+/* =========================================================
+   1. ENCABEZADO Y PORTADA DE INDEX.HTML
+   ========================================================= */
+.nav-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo-titulo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: block;
+}
+
+.logo-sub {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
 .inicio {
-  padding: 80px 20px;
+  padding: 55px 20px 45px;
   text-align: center;
+}
+
+.etiqueta-arriba {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
 .inicio h1 {
   font-size: 2.2rem;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.descripcion-inicio {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  line-height: 1.5;
+}
+
+.botones-inicio {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.btn-primario {
+  background-color: #121418;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-primario:hover {
+  background-color: #252830;
+}
+
+.btn-borde {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-borde:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.lista-generos {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.lista-generos a {
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.25);
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-decoration: none;
 }
 
 
-
-/* contenedor donde van los 3 divs */
+/* =========================================================
+   2. TARJETAS DE CANCIONES E IMAGENES ACOMODADAS
+   ========================================================= */
 .contenido-gris {
   max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.contenido-gris h2 {
-  margin-bottom: 20px;
+.seccion {
+  margin-bottom: 45px;
 }
 
+.titulo-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-/* cada div grande que tiene 3 canciones adentro */
+.link-simple {
+  color: #ff6b1a;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
 .grupo-canciones {
   background-color: #252830;
   padding: 20px;
@@ -61,52 +181,40 @@ body:has(#modo-luz:checked) {
   margin-bottom: 15px;
 }
 
-
-/* para que se acomoden solos dependiendo de la pantalla */
 .fila-canciones {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
 }
 
-
-
-/* divs chiquitos de cada cancion (mas oscuros que el gris de atras) */
 .cancion-card {
   background-color: #121418;
   padding: 15px;
   border-radius: 8px;
   flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-
-body:has(#modo-luz:checked) .grupo-canciones {
-  background-color: #c2c9d6;
-}
-
-body:has(#modo-luz:checked) .cancion-card,
-body:has(#modo-luz:checked) .album-card {
-  background-color: #aeb7c7;
-}
-
-
-
+/* acomodo de las imagenes en las tarjetas del catalogo */
 .cancion-card img,
 .img-placeholder {
   width: 100%;
-  height: 200px;
+  height: 210px;
   object-fit: cover;
+  /* enfoca el lado izquierdo donde viene la portada del album */
+  object-position: left center;
   background-color: #0a0b0e;
   border-radius: 6px;
   margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
+  display: block;
 }
 
+.album-card {
+  max-width: 520px;
+}
 
-/* para poner el boton de ver mas a un lado de la info */
 .info-cancion {
   display: flex;
   justify-content: space-between;
@@ -121,17 +229,568 @@ body:has(#modo-luz:checked) .album-card {
 
 .btn-ver-mas {
   background-color: #ff6b1a;
-  color: #000;
+  color: #000000;
   text-decoration: none;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 6px;
   font-weight: bold;
   font-size: 0.85rem;
   white-space: nowrap;
+  display: inline-block;
+}
+
+.btn-ver-mas:hover {
+  background-color: #ff8542;
 }
 
 
+/* =========================================================
+   3. SECCION DE CATEGORIAS Y FORMULARIO
+   ========================================================= */
+.caja-criterios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.criterio-item {
+  background-color: #252830;
+  padding: 20px;
+  border-radius: 8px;
+  flex: 1 1 280px;
+}
+
+.criterio-item p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #d0d4dc;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #000000;
+}
+
+.etq-favorita {
+  background-color: #ff6b1a;
+}
+
+.etq-comunidad {
+  background-color: #4da6ff;
+}
+
+.etq-descubrimiento {
+  background-color: #ffd166;
+}
+
+.contenedor-formulario {
+  background-color: #252830;
+  padding: 28px;
+  border-radius: 10px;
+  border-top: 4px solid #ff6b1a;
+}
+
+.contenedor-formulario h2 {
+  margin-bottom: 8px;
+}
+
+.desc-formulario {
+  color: #cccccc;
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+}
+
+.formulario-musica {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fila-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.campo {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo select,
+.campo textarea {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #3d424d;
+  background-color: #121418;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: #ff6b1a;
+}
+
+.opciones-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.opciones-radio label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.campo-check label {
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.botones-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.btn-enviar {
+  background-color: #ff6b1a;
+  color: #000000;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-limpiar {
+  background-color: transparent;
+  color: #cccccc;
+  border: 1px solid #555555;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
 
 
+/* =========================================================
+   4. ESTILOS PARA LAS 10 PAGINAS DE DETALLE (cancion-*.html)
+   ========================================================= */
+.pagina-detalle {
+  background: #181a20;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* colores de fondo sencillos segun cada cancion */
+.tema-houdini {
+  background: linear-gradient(180deg, #0f4c5c 0%, #181a20 450px);
+}
+.tema-oblivion {
+  background: linear-gradient(180deg, #3a4f41 0%, #181a20 450px);
+}
+.tema-innerbloom {
+  background: linear-gradient(180deg, #5e3a54 0%, #181a20 450px);
+}
+.tema-cantsay {
+  background: linear-gradient(180deg, #6b4c24 0%, #181a20 450px);
+}
+.tema-tiramisu {
+  background: linear-gradient(180deg, #33353a 0%, #181a20 450px);
+}
+.tema-chihiro {
+  background: linear-gradient(180deg, #16324f 0%, #181a20 450px);
+}
+.tema-baddream {
+  background: linear-gradient(180deg, #3b2d64 0%, #181a20 450px);
+}
+.tema-betheone {
+  background: linear-gradient(180deg, #523b4c 0%, #181a20 450px);
+}
+.tema-colmillo {
+  background: linear-gradient(180deg, #4a3e38 0%, #181a20 450px);
+}
+.tema-sendmylove {
+  background: linear-gradient(180deg, #4b463c 0%, #181a20 450px);
+}
+
+/* barra superior de las paginas de detalle */
+.navbar {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar-brand {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-static {
+  background-color: #ff6b1a;
+  color: #000000;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}
+
+/* contenedor principal de la ficha */
+.detalle-main-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.detalle-split-50-50 {
+  background-color: #252830;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 520px;
+}
+
+/* mitad izquierda: imagen acomodada */
+.detalle-mitad-imagen {
+  flex: 1 1 420px;
+  position: relative;
+  background-color: #0d0f12;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 420px;
+}
+
+.imagen-principal-detalle {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  /* muestra bien la portada del lado izquierdo de la captura */
+  object-position: 14% center;
+  display: block;
+}
+
+.detalle-difuminado-10 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, #252830);
+  pointer-events: none;
+}
+
+.detalle-artista-inferior {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(18, 20, 24, 0.85);
+  padding: 12px 15px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ocultamos el icono roto de logo PNG si todavia no se sube el archivo .png */
+.artista-logo-png {
+  display: none;
+  max-height: 32px;
+  width: auto;
+}
+
+.nombre-artista-centrado {
+  font-weight: bold;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+/* mitad derecha: informacion y letra */
+.detalle-mitad-info {
+  flex: 1 1 450px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.detalle-ficha-tecnica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ficha-pill {
+  background-color: #121418;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+}
+
+.ficha-pill.acento {
+  background-color: #ff6b1a;
+  color: #000000;
+  font-weight: bold;
+}
+
+.detalle-mitad-info h1 {
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+}
+
+.detalle-subtitulo-album {
+  color: #bfc5d0;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.bloque-mensaje-artista,
+.bloque-letra-cancion {
+  background-color: #121418;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.bloque-mensaje-artista h2,
+.bloque-letra-cancion h2 {
+  font-size: 1.05rem;
+  color: #ff6b1a;
+  margin-bottom: 8px;
+}
+
+.bloque-mensaje-artista p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #e0e4ec;
+}
+
+.letra-versos {
+  white-space: pre-line;
+  font-style: italic;
+  line-height: 1.55;
+  color: #d6dbe4;
+  font-size: 0.92rem;
+}
+
+.detalle-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 5px;
+}
 
 
+/* =========================================================
+   5. MODO CLARO (LUZ) Y PIE DE PAGINA
+   ========================================================= */
+.footer-accesibilidad {
+  max-width: 1100px;
+  margin: 15px auto 25px;
+  padding: 15px 20px;
+  background-color: #121418;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-checkbox {
+  display: none;
+}
+
+.theme-toggle-btn {
+  background-color: #ff6b1a;
+  color: #000000;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.texto-cuando-claro {
+  display: none;
+}
+
+#modo-luz:checked ~ .theme-toggle-btn .texto-cuando-oscuro,
+#modo-luz-toggle:checked ~ .theme-toggle-btn .texto-cuando-oscuro {
+  display: none;
+}
+
+#modo-luz:checked ~ .theme-toggle-btn .texto-cuando-claro,
+#modo-luz-toggle:checked ~ .theme-toggle-btn .texto-cuando-claro {
+  display: inline;
+}
+
+/* cambio de colores cuando se activa el Modo Luz */
+body:has(#modo-luz:checked),
+body:has(#modo-luz-toggle:checked) {
+  background: #e8ecf2;
+  color: #121418;
+}
+
+body:has(#modo-luz:checked) .grupo-canciones,
+body:has(#modo-luz:checked) .criterio-item,
+body:has(#modo-luz:checked) .contenedor-formulario,
+body:has(#modo-luz-toggle:checked) .detalle-split-50-50 {
+  background-color: #d5dce6;
+  color: #121418;
+}
+
+body:has(#modo-luz:checked) .cancion-card,
+body:has(#modo-luz:checked) .album-card,
+body:has(#modo-luz-toggle:checked) .bloque-mensaje-artista,
+body:has(#modo-luz-toggle:checked) .bloque-letra-cancion,
+body:has(#modo-luz-toggle:checked) .ficha-pill {
+  background-color: #ffffff;
+  color: #121418;
+}
+
+body:has(#modo-luz:checked) .criterio-item p,
+body:has(#modo-luz:checked) .desc-formulario,
+body:has(#modo-luz-toggle:checked) .bloque-mensaje-artista p,
+body:has(#modo-luz-toggle:checked) .letra-versos,
+body:has(#modo-luz-toggle:checked) .detalle-subtitulo-album {
+  color: #2b2d33;
+}
+
+body:has(#modo-luz-toggle:checked) .navbar-brand,
+body:has(#modo-luz-toggle:checked) .navbar-links a {
+  color: #121418;
+}
+
+/* pie de pagina principal */
+.pie-pagina {
+  background-color: #121418;
+  margin-top: 30px;
+  padding: 40px 0 25px;
+  border-top: 1px solid #2b2d33;
+  color: #ffffff;
+}
+
+.footer-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.footer-col {
+  flex: 1 1 220px;
+}
+
+.footer-col h3 {
+  color: #ff6b1a;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.footer-col p {
+  font-size: 0.9rem;
+  color: #b5bac4;
+  line-height: 1.4;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  color: #b5bac4;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.texto-chico {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+.footer-abajo {
+  border-top: 1px solid #252830;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #888888;
+}
+
+.footer-abajo a {
+  color: #ff6b1a;
+  text-decoration: none;
+  font-weight: bold;
+}
