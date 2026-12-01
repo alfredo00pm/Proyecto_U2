@@ -1,3 +1,100 @@
+<?php
+require_once __DIR__ . '/conexion.php';
+
+$pdo = conectarDB();
+$generos = obtenerGeneros($pdo);
+$origenes = obtenerOrigenes($pdo);
+$primerOrigen = !empty($origenes) ? (int) array_key_first($origenes) : 1;
+
+$erroresCrear = [];
+$formValores = [
+    'nombre'    => '',
+    'correo'    => '',
+    'cancion'   => '',
+    'artista'   => '',
+    'album'     => '',
+    'id_genero' => 0,
+    'id_origen' => $primerOrigen,
+    'motivo'    => '',
+    'publicar'  => 1,
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $accion = $_POST['accion'] ?? '';
+
+    if ($accion === 'crear') {
+        $validacion = validarRecomendacion($_POST, $generos, $origenes);
+        $formValores = $validacion['datos'];
+        $erroresCrear = $validacion['errores'];
+
+        if (empty($erroresCrear)) {
+            $sql = 'INSERT INTO recomendaciones (nombre, correo, cancion, artista, album, id_genero, id_origen, motivo, publicar)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                $formValores['nombre'],
+                $formValores['correo'],
+                $formValores['cancion'],
+                $formValores['artista'],
+                $formValores['album'] !== '' ? $formValores['album'] : null,
+                $formValores['id_genero'],
+                $formValores['id_origen'],
+                $formValores['motivo'],
+                $formValores['publicar'],
+            ]);
+
+            header('Location: index.php?msg=creado#comunidad');
+            exit;
+        }
+    } elseif ($accion === 'eliminar') {
+        $idEliminar = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        if ($idEliminar && $idEliminar > 0) {
+            $stmt = $pdo->prepare('DELETE FROM recomendaciones WHERE id = ?');
+            $stmt->execute([$idEliminar]);
+            header('Location: index.php?msg=eliminado#comunidad');
+            exit;
+        }
+    }
+}
+
+$busqueda = trim((string) ($_GET['q'] ?? ''));
+$filtroGenero = (int) ($_GET['genero_filtro'] ?? 0);
+
+$condiciones = [];
+$parametros = [];
+
+if ($busqueda !== '') {
+    $condiciones[] = '(r.cancion LIKE ? OR r.artista LIKE ? OR r.album LIKE ? OR r.nombre LIKE ?)';
+    $like = '%' . $busqueda . '%';
+    array_push($parametros, $like, $like, $like, $like);
+}
+if ($filtroGenero > 0 && array_key_exists($filtroGenero, $generos)) {
+    $condiciones[] = 'r.id_genero = ?';
+    $parametros[] = $filtroGenero;
+}
+
+$sqlConsulta = 'SELECT r.*, g.nombre_genero, o.descripcion AS nombre_origen
+                FROM recomendaciones r
+                INNER JOIN generos g ON r.id_genero = g.id_genero
+                INNER JOIN origenes o ON r.id_origen = o.id_origen';
+if (!empty($condiciones)) {
+    $sqlConsulta .= ' WHERE ' . implode(' AND ', $condiciones);
+}
+$sqlConsulta .= ' ORDER BY r.id DESC';
+
+$stmtLista = $pdo->prepare($sqlConsulta);
+$stmtLista->execute($parametros);
+$recomendaciones = $stmtLista->fetchAll();
+
+$mensajesMapa = [
+    'creado'        => ['tipo' => 'exito', 'texto' => '¡Recomendación guardada en MySQL correctamente!'],
+    'actualizado'   => ['tipo' => 'exito', 'texto' => '¡Recomendación actualizada correctamente!'],
+    'eliminado'     => ['tipo' => 'exito', 'texto' => 'Recomendación eliminada de la base de datos.'],
+    'no_encontrado' => ['tipo' => 'error', 'texto' => 'No se encontró la recomendación solicitada.'],
+];
+$msgClave = (string) ($_GET['msg'] ?? '');
+$mensajeEstado = $mensajesMapa[$msgClave] ?? null;
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -23,6 +120,7 @@
           <li><a href="#albumes">Álbumes</a></li>
           <li><a href="#criterios">Categorías</a></li>
           <li><a href="#recomendar">Recomendar</a></li>
+          <li><a href="#comunidad">Comunidad</a></li>
           <li><a href="#accesibilidad">Modo Luz</a></li>
         </ul>
       </nav>
@@ -244,7 +342,7 @@
     </section>
 
 
-    <!-- seccion de categorias (guiada por la estructura de ejemplo) -->
+    <!-- seccion de categorias -->
     <section id="criterios" class="seccion">
       <div class="titulo-seccion">
         <h2>Cómo clasificamos nuestras recomendaciones</h2>
@@ -269,56 +367,67 @@
     </section>
 
 
-    <!-- seccion del formulario (solo HTML y CSS) -->
+    <!-- seccion del formulario conectado a MySQL (CRUD) -->
     <section id="recomendar" class="seccion">
       <div class="contenedor-formulario">
         <h2>¿Tienes una canción para recomendarnos?</h2>
         <p class="desc-formulario">
-          Llena este formulario para sugerir una canción o álbum y que aparezca en el catálogo.
+          Llena este formulario para guardar una canción o álbum en la base de datos y que aparezca en el catálogo de la comunidad.
         </p>
 
-        <form action="#" method="post" class="formulario-musica">
+        <?php if (!empty($erroresCrear)): ?>
+          <div class="alerta-crud alerta-error">
+            <strong>Revisa los campos del formulario:</strong>
+            <ul>
+              <?php foreach ($erroresCrear as $err): ?>
+                <li><?= e($err) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+        <?php endif; ?>
+
+        <form action="index.php#recomendar" method="post" class="formulario-musica">
+          <input type="hidden" name="accion" value="crear">
 
           <div class="fila-inputs">
             <div class="campo">
               <label for="nombre">Tu nombre o apodo:</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej. Alex" required>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Alex" value="<?= e($formValores['nombre']) ?>" required>
             </div>
 
             <div class="campo">
               <label for="correo">Tu correo electrónico:</label>
-              <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+              <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" value="<?= e($formValores['correo']) ?>" required>
             </div>
           </div>
 
           <div class="fila-inputs">
             <div class="campo">
               <label for="cancion">Nombre de la canción:</label>
-              <input type="text" id="cancion" name="cancion" placeholder="Ej. Instant Crush" required>
+              <input type="text" id="cancion" name="cancion" placeholder="Ej. Instant Crush" value="<?= e($formValores['cancion']) ?>" required>
             </div>
 
             <div class="campo">
               <label for="artista">Artista o banda:</label>
-              <input type="text" id="artista" name="artista" placeholder="Ej. Daft Punk" required>
+              <input type="text" id="artista" name="artista" placeholder="Ej. Daft Punk" value="<?= e($formValores['artista']) ?>" required>
             </div>
           </div>
 
           <div class="fila-inputs">
             <div class="campo">
               <label for="album">Álbum (opcional):</label>
-              <input type="text" id="album" name="album" placeholder="Ej. Random Access Memories">
+              <input type="text" id="album" name="album" placeholder="Ej. Random Access Memories" value="<?= e($formValores['album']) ?>">
             </div>
 
             <div class="campo">
-              <label for="genero">Género musical:</label>
-              <select id="genero" name="genero" required>
+              <label for="id_genero">Género musical:</label>
+              <select id="id_genero" name="id_genero" required>
                 <option value="">-- Selecciona un género --</option>
-                <option value="pop">Pop / Synth-Pop</option>
-                <option value="electronica">Electrónica / House</option>
-                <option value="indie">Indie / Alternativo</option>
-                <option value="trap">Trap / Hip-Hop</option>
-                <option value="urbano">Reggaetón / Urbano</option>
-                <option value="otro">Otro</option>
+                <?php foreach ($generos as $idGen => $etiqueta): ?>
+                  <option value="<?= (int) $idGen ?>" <?= ((int) $formValores['id_genero'] === (int) $idGen) ? 'selected' : '' ?>>
+                    <?= e($etiqueta) ?>
+                  </option>
+                <?php endforeach; ?>
               </select>
             </div>
           </div>
@@ -326,31 +435,106 @@
           <div class="campo">
             <label>¿Cómo conociste esta canción?</label>
             <div class="opciones-radio">
-              <label><input type="radio" name="origen" value="playlist" checked> En una playlist</label>
-              <label><input type="radio" name="origen" value="redes"> Redes sociales</label>
-              <label><input type="radio" name="origen" value="amigo"> Me la recomendaron</label>
+              <?php foreach ($origenes as $idOrig => $etiqueta): ?>
+                <label>
+                  <input type="radio" name="id_origen" value="<?= (int) $idOrig ?>" <?= ((int) $formValores['id_origen'] === (int) $idOrig) ? 'checked' : '' ?>>
+                  <?= e($etiqueta) ?>
+                </label>
+              <?php endforeach; ?>
             </div>
           </div>
 
           <div class="campo">
             <label for="motivo">¿Por qué la recomiendas?</label>
-            <textarea id="motivo" name="motivo" rows="4" placeholder="Cuéntanos qué es lo que más te gusta de esta canción..." required></textarea>
+            <textarea id="motivo" name="motivo" rows="4" placeholder="Cuéntanos qué es lo que más te gusta de esta canción..." required><?= e($formValores['motivo']) ?></textarea>
           </div>
 
           <div class="campo-check">
             <label>
-              <input type="checkbox" name="publicar" checked>
+              <input type="checkbox" name="publicar" <?= ($formValores['publicar'] === 1) ? 'checked' : '' ?>>
               Acepto que mi nombre aparezca junto a la recomendación en la página.
             </label>
           </div>
 
           <div class="botones-form">
-            <button type="submit" class="btn-enviar">Enviar recomendación</button>
+            <button type="submit" class="btn-enviar">Guardar recomendación</button>
             <button type="reset" class="btn-limpiar">Limpiar datos</button>
           </div>
 
         </form>
       </div>
+    </section>
+
+    <!-- seccion de lectura, filtrado, edicion y eliminacion (CRUD SQL) -->
+    <section id="comunidad" class="seccion">
+      <div class="titulo-seccion">
+        <h2>Recomendaciones de la Comunidad (<?= count($recomendaciones) ?>)</h2>
+        <a href="#recomendar" class="link-simple">+ Agregar nueva →</a>
+      </div>
+
+      <?php if ($mensajeEstado !== null): ?>
+        <div class="alerta-crud <?= $mensajeEstado['tipo'] === 'exito' ? 'alerta-exito' : 'alerta-error' ?>">
+          <?= e($mensajeEstado['texto']) ?>
+        </div>
+      <?php endif; ?>
+
+      <form action="index.php#comunidad" method="get" class="barra-filtro">
+        <input type="text" name="q" placeholder="Buscar por canción, artista, álbum o usuario..." value="<?= e($busqueda) ?>">
+        <select name="genero_filtro">
+          <option value="0">Todos los géneros</option>
+          <?php foreach ($generos as $idGen => $etiqueta): ?>
+            <option value="<?= (int) $idGen ?>" <?= ($filtroGenero === (int) $idGen) ? 'selected' : '' ?>>
+              <?= e($etiqueta) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+        <button type="submit" class="btn-enviar">Buscar</button>
+        <?php if ($busqueda !== '' || $filtroGenero > 0): ?>
+          <a href="index.php#comunidad" class="btn-limpiar" style="text-decoration: none;">Ver todas</a>
+        <?php endif; ?>
+      </form>
+
+      <?php if (empty($recomendaciones)): ?>
+        <div class="grupo-canciones vacio-comunidad">
+          <p>No hay recomendaciones registradas con ese criterio todavía. ¡Sé el primero en agregar una!</p>
+        </div>
+      <?php else: ?>
+        <div class="grid-comunidad">
+          <?php foreach ($recomendaciones as $item): ?>
+            <article class="card-comunidad">
+              <div class="card-comunidad-top">
+                <span class="badge-genero"><?= e($item['nombre_genero']) ?></span>
+                <span class="fecha-registro"><?= e(date('d/m/Y', strtotime($item['fecha_registro']))) ?></span>
+              </div>
+
+              <h3><?= e($item['cancion']) ?></h3>
+              <p class="artista-comunidad"><strong>Artista:</strong> <?= e($item['artista']) ?></p>
+              <?php if (!empty($item['album'])): ?>
+                <p class="album-comunidad"><strong>Álbum:</strong> <?= e($item['album']) ?></p>
+              <?php endif; ?>
+
+              <p class="motivo-comunidad">"<?= e($item['motivo']) ?>"</p>
+
+              <div class="meta-comunidad">
+                <span>
+                  Recomendada por:
+                  <strong><?= ((int) $item['publicar'] === 1) ? e($item['nombre']) : 'Anónimo' ?></strong>
+                </span>
+                <span>• <?= e($item['nombre_origen']) ?></span>
+              </div>
+
+              <div class="acciones-crud">
+                <a href="editar.php?id=<?= (int) $item['id'] ?>" class="btn-editar">Editar</a>
+                <form action="index.php#comunidad" method="post" onsubmit="return confirm('¿Seguro que deseas eliminar esta recomendación?');">
+                  <input type="hidden" name="accion" value="eliminar">
+                  <input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
+                  <button type="submit" class="btn-eliminar">Eliminar</button>
+                </form>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </section>
 
   </main>
@@ -373,7 +557,7 @@
 
       <div class="footer-col">
         <h3>RITMO</h3>
-        <p>Proyecto escolar de página web de recomendaciones musicales hecha únicamente con HTML y CSS.</p>
+        <p>Proyecto escolar de página web de recomendaciones musicales con HTML, CSS, PHP y MySQL (CRUD).</p>
       </div>
 
       <div class="footer-col">
@@ -383,6 +567,8 @@
           <li><a href="#canciones">Canciones</a></li>
           <li><a href="#albumes">Álbumes</a></li>
           <li><a href="#recomendar">Formulario</a></li>
+          <li><a href="#comunidad">Comunidad</a></li>
+          <li><a href="modelo_er.png" target="_blank">Modelo E-R</a></li>
         </ul>
       </div>
 
@@ -402,3 +588,4 @@
 
 </body>
 </html>
+

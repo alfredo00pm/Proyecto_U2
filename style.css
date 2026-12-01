@@ -794,3 +794,200 @@ body:has(#modo-luz-toggle:checked) .navbar-links a {
   text-decoration: none;
   font-weight: bold;
 }
+
+
+/* =========================================================
+   6. ESTILOS PARA LA SECCION CRUD DE COMUNIDAD (PHP + SQL)
+   ========================================================= */
+.alerta-crud {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.alerta-crud ul {
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+.alerta-exito {
+  background-color: rgba(46, 204, 113, 0.16);
+  border: 1px solid #2ecc71;
+  color: #b9f6ca;
+}
+
+.alerta-error {
+  background-color: rgba(231, 76, 60, 0.18);
+  border: 1px solid #e74c3c;
+  color: #ffcdd2;
+}
+
+.barra-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  background-color: #252830;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.barra-filtro input,
+.barra-filtro select {
+  flex: 1 1 200px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid #3f434e;
+  background-color: #121418;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.grid-comunidad {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card-comunidad {
+  background-color: #252830;
+  border: 1px solid #323642;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-comunidad-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-genero {
+  background-color: #ff6b1a;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+
+.fecha-registro {
+  font-size: 0.8rem;
+  color: #a9b0bc;
+}
+
+.card-comunidad h3 {
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.artista-comunidad,
+.album-comunidad {
+  font-size: 0.9rem;
+  color: #d6dbe4;
+}
+
+.motivo-comunidad {
+  background-color: #121418;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #e4e7ee;
+  flex: 1;
+}
+
+.meta-comunidad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #b5bac4;
+}
+
+.acciones-crud {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.acciones-crud form {
+  margin: 0;
+}
+
+.btn-editar,
+.btn-eliminar {
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-editar {
+  background-color: #ff6b1a;
+  color: #000000;
+}
+
+.btn-editar:hover {
+  background-color: #ff8542;
+}
+
+.btn-eliminar {
+  background-color: #c0392b;
+  color: #ffffff;
+}
+
+.btn-eliminar:hover {
+  background-color: #e74c3c;
+}
+
+.vacio-comunidad {
+  text-align: center;
+  padding: 25px;
+}
+
+/* Modo claro para los nuevos componentes CRUD */
+body:has(#modo-luz:checked) .barra-filtro,
+body:has(#modo-luz:checked) .card-comunidad {
+  background-color: #ffffff;
+  color: #121418;
+  border-color: #c6cedb;
+}
+
+body:has(#modo-luz:checked) .barra-filtro input,
+body:has(#modo-luz:checked) .barra-filtro select {
+  background-color: #f3f6fa;
+  color: #121418;
+  border-color: #b8c2d1;
+}
+
+body:has(#modo-luz:checked) .card-comunidad h3,
+body:has(#modo-luz:checked) .artista-comunidad,
+body:has(#modo-luz:checked) .album-comunidad,
+body:has(#modo-luz:checked) .meta-comunidad,
+body:has(#modo-luz:checked) .fecha-registro {
+  color: #1e2024;
+}
+
+body:has(#modo-luz:checked) .motivo-comunidad {
+  background-color: #eef2f7;
+  color: #121418;
+}
+
+body:has(#modo-luz:checked) .alerta-exito {
+  color: #145a32;
+}
+
+body:has(#modo-luz:checked) .alerta-error,
+body:has(#modo-luz-toggle:checked) .alerta-error {
+  color: #78281f;
+}
